@@ -82,4 +82,15 @@ app.post('/api/explain', async (req, res) => {
     res.json({answer:response.choices[0]?.message?.content || 'No response returned.'});
   } catch (err) { console.error(err.message); res.status(502).json({error:'AI request failed. Check server logs.'}); }
 });
-app.listen(process.env.PORT || 3000, () => console.log(`Advisor running at http://localhost:${process.env.PORT || 3000}`));
+
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+
+  app.listen(port, () => {
+    console.log(`Advisor running at http://localhost:${port}`);
+  });
+}
+
+// Allow our automated tests to use the Express app.
+module.exports = app;
+
