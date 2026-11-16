@@ -1,0 +1,5 @@
+[
+  {"code":"DEMO 101","title":"Introduction to Programming (DEMO ONLY)","units":3,"prerequisites":[],"source":"placeholder"},
+  {"code":"DEMO 201","title":"Data Structures (DEMO ONLY)","units":3,"prerequisites":[["DEMO 101"]],"source":"placeholder"},
+  {"code":"DEMO 301","title":"Advanced Programming (DEMO ONLY)","units":3,"prerequisites":[["DEMO 201"]],"source":"placeholder"}
+]
