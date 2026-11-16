@@ -47,3 +47,37 @@ test("calculates the total units correctly", () => {
 
   assert.equal(plan.totalUnits, 6);
 });
+
+
+const { countUnlockedCourses } = require("./planner");
+
+// These are fictional courses used only for testing.
+const priorityCourses = [
+  { code: "A", units: 3, prerequisites: [] },
+  { code: "B", units: 3, prerequisites: [] },
+  { code: "C", units: 3, prerequisites: [["A"]] },
+  { code: "D", units: 3, prerequisites: [["A"]] },
+  { code: "E", units: 3, prerequisites: [["A"], ["B"]] }
+];
+
+test("counts newly unlocked courses correctly", () => {
+  const count = countUnlockedCourses(priorityCourses[0], priorityCourses, []);
+
+  assert.equal(count, 2);
+});
+
+test("prioritizes courses that unlock more classes", () => {
+  const plan = planSemester(priorityCourses, [], 1, 3);
+
+  assert.equal(plan.courses[0].code, "A");
+  assert.equal(plan.courses[0].unlocks, 2);
+});
+
+test("does not count courses that are already eligible", () => {
+  const courses = [
+    { code: "A", units: 3, prerequisites: [] },
+    { code: "B", units: 3, prerequisites: [] }
+  ];
+
+  assert.equal(countUnlockedCourses(courses[0], courses, []), 0);
+});

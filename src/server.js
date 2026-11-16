@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const OpenAI = require('openai');
 const courses = require('../data/courses.json');
-const {recommend} = require('./planner');
+const { recommend, planSemester } = require('./planner');
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
@@ -13,6 +13,36 @@ app.post('/api/recommend', (req, res) => {
   if (!Array.isArray(completed) || !completed.every(x => typeof x === 'string')) return res.status(400).json({error:'completed must be an array of course codes'});
   res.json(recommend(courses, completed));
 });
+
+app.post('/api/plan', (req, res) => {
+  const { completed, maxClasses, maxUnits } = req.body;
+
+  // Check that the student sent a valid list of completed courses.
+  if (!Array.isArray(completed) ||
+      !completed.every(code => typeof code === 'string')) {
+    return res.status(400).json({
+      error: 'Completed courses must be an array of course codes.'
+    });
+  }
+
+  // Use default limits if the student doesn't choose their own.
+  const classLimit = maxClasses === undefined ? 4 : maxClasses;
+  const unitLimit = maxUnits === undefined ? 12 : maxUnits;
+
+  // Make sure both limits are valid numbers.
+  if (!Number.isInteger(classLimit) || classLimit < 1 ||
+      !Number.isFinite(unitLimit) || unitLimit <= 0) {
+    return res.status(400).json({
+      error: 'Please enter valid class and unit limits.'
+    });
+  }
+
+  // Build a semester plan using our existing planner function.
+  const plan = planSemester(courses, completed, classLimit, unitLimit);
+
+  res.json(plan);
+});
+
 app.post('/api/explain', async (req, res) => {
   const {completed, question} = req.body;
   if (!Array.isArray(completed) || !completed.every(x => typeof x === 'string') || typeof question !== 'string' || !question.trim() || question.length > 1000) return res.status(400).json({error:'Provide completed course codes and a question under 1000 characters'});

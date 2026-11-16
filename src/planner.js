@@ -1,50 +1,68 @@
 
 function eligible(course, completed) {
-  // Each group needs at least one completed course.
-  // Example: [["A", "B"], ["C"]] means (A or B) and C.
+  // A student needs at least one course from each prerequisite group.
   return (course.prerequisites || []).every(group =>
     group.some(code => completed.includes(code))
   );
 }
 
 function recommend(courses, completed) {
-  // Check every course the student hasn't completed yet.
   return courses
     .filter(course => !completed.includes(course.code))
     .map(course => ({
       ...course,
       eligible: eligible(course, completed),
-
-      // Save any prerequisite groups the student hasn't met.
       missing: (course.prerequisites || []).filter(group =>
         !group.some(code => completed.includes(code))
       )
     }));
 }
 
+function countUnlockedCourses(course, courses, completed) {
+  // Check how many new courses become available after taking this one.
+  const completedAfter = [...completed, course.code];
+
+  return courses.filter(nextCourse => {
+    // Don't count courses already completed or the course itself.
+    if (completedAfter.includes(nextCourse.code)) {
+      return false;
+    }
+
+    // Count only courses that weren't available before.
+    return !eligible(nextCourse, completed) &&
+      eligible(nextCourse, completedAfter);
+  }).length;
+}
+
 function planSemester(courses, completed, maxClasses = 4, maxUnits = 12) {
-  // Make sure the limits are valid before planning.
   if (!Number.isInteger(maxClasses) || maxClasses < 1 ||
       !Number.isFinite(maxUnits) || maxUnits <= 0) {
     throw new Error("Invalid semester limits");
   }
 
-  // Only consider courses the student can actually take.
+  // Find courses the student can currently take.
   const available = recommend(courses, completed)
     .filter(course => course.eligible);
+
+  // Give each course a score based on how many future courses it unlocks.
+  const ranked = available.map(course => ({
+    ...course,
+    unlocks: countUnlockedCourses(course, courses, completed)
+  }));
+
+  // Courses that unlock more classes appear first.
+  ranked.sort((a, b) => b.unlocks - a.unlocks);
 
   const selected = [];
   let totalUnits = 0;
 
-  // Pick courses without going over the student's limits.
-  for (const course of available) {
+  for (const course of ranked) {
     if (selected.length >= maxClasses) {
       break;
     }
 
     const units = Number(course.units);
 
-    // Skip courses with missing or invalid unit values.
     if (!Number.isFinite(units) || units <= 0) {
       continue;
     }
@@ -62,4 +80,9 @@ function planSemester(courses, completed, maxClasses = 4, maxUnits = 12) {
   };
 }
 
-module.exports = { eligible, recommend, planSemester };
+module.exports = {
+  eligible,
+  recommend,
+  countUnlockedCourses,
+  planSemester
+};
