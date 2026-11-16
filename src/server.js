@@ -14,22 +14,43 @@ app.post('/api/recommend', (req, res) => {
   res.json(recommend(courses, completed));
 });
 
-app.post('/api/plan', (req, res) => {
-  const { completed, maxClasses, maxUnits } = req.body;
 
-  // Check that the student sent a valid list of completed courses.
+app.post('/api/plan', (req, res) => {
+  const { completed, maxClasses, maxUnits } = req.body || {};
+
+  // Make sure completed courses are sent as an array of strings.
   if (!Array.isArray(completed) ||
-      !completed.every(code => typeof code === 'string')) {
+      !completed.every(code =>
+        typeof code === 'string' && code.trim() !== ''
+      )) {
     return res.status(400).json({
-      error: 'Completed courses must be an array of course codes.'
+      error: 'Completed courses must be a list of valid course codes.'
     });
   }
 
-  // Use default limits if the student doesn't choose their own.
+  // Check that each course exists in our database.
+  const knownCourses = new Set(courses.map(course => course.code));
+  const unknownCourses = completed.filter(code => !knownCourses.has(code));
+
+  if (unknownCourses.length > 0) {
+    return res.status(400).json({
+      error: 'Some completed courses were not found.',
+      unknownCourses
+    });
+  }
+
+  // Prevent students from submitting the same course twice.
+  if (new Set(completed).size !== completed.length) {
+    return res.status(400).json({
+      error: 'Completed courses cannot contain duplicates.'
+    });
+  }
+
+  // Use default limits if none were provided.
   const classLimit = maxClasses === undefined ? 4 : maxClasses;
   const unitLimit = maxUnits === undefined ? 12 : maxUnits;
 
-  // Make sure both limits are valid numbers.
+  // Reject invalid semester limits.
   if (!Number.isInteger(classLimit) || classLimit < 1 ||
       !Number.isFinite(unitLimit) || unitLimit <= 0) {
     return res.status(400).json({
@@ -37,7 +58,7 @@ app.post('/api/plan', (req, res) => {
     });
   }
 
-  // Build a semester plan using our existing planner function.
+  // Generate the semester plan only after validation passes.
   const plan = planSemester(courses, completed, classLimit, unitLimit);
 
   res.json(plan);
