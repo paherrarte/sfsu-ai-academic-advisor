@@ -34,6 +34,56 @@ function countUnlockedCourses(course, courses, completed) {
   }).length;
 }
 
+
+function findReachableCourses(courses, completed) {
+  const reachable = new Set(completed);
+  let changed = true;
+
+  // Keep finding courses that become available later.
+  while (changed) {
+    changed = false;
+
+    for (const course of courses) {
+      if (reachable.has(course.code)) {
+        continue;
+      }
+
+      if (eligible(course, [...reachable])) {
+        reachable.add(course.code);
+        changed = true;
+      }
+    }
+  }
+
+  return reachable;
+}
+
+function countFutureCourses(course, courses, completed) {
+  // Find future courses reachable without taking this course.
+  const withoutCourse = findReachableCourses(
+    courses.filter(item => item.code !== course.code),
+    completed
+  );
+
+  // Find future courses reachable after taking this course.
+  const withCourse = findReachableCourses(
+    courses,
+    [...completed, course.code]
+  );
+
+  let count = 0;
+
+  for (const code of withCourse) {
+    if (code !== course.code &&
+        !completed.includes(code) &&
+        !withoutCourse.has(code)) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
 function planSemester(courses, completed, maxClasses = 4, maxUnits = 12) {
   if (!Number.isInteger(maxClasses) || maxClasses < 1 ||
       !Number.isFinite(maxUnits) || maxUnits <= 0) {
@@ -45,13 +95,18 @@ function planSemester(courses, completed, maxClasses = 4, maxUnits = 12) {
     .filter(course => course.eligible);
 
   // Give each course a score based on how many future courses it unlocks.
-  const ranked = available.map(course => ({
-    ...course,
-    unlocks: countUnlockedCourses(course, courses, completed)
-  }));
+  
+const ranked = available.map(course => ({
+  ...course,
+  unlocks: countUnlockedCourses(course, courses, completed),
+  futureCourses: countFutureCourses(course, courses, completed)
+}));
 
-  // Courses that unlock more classes appear first.
-  ranked.sort((a, b) => b.unlocks - a.unlocks);
+// Prioritize longer prerequisite chains, then immediate unlocks.
+ranked.sort((a, b) =>
+  b.futureCourses - a.futureCourses || b.unlocks - a.unlocks
+);
+
 
   const selected = [];
   let totalUnits = 0;
@@ -84,5 +139,6 @@ module.exports = {
   eligible,
   recommend,
   countUnlockedCourses,
+  countFutureCourses,
   planSemester
 };

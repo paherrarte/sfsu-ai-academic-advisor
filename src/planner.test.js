@@ -81,3 +81,58 @@ test("does not count courses that are already eligible", () => {
 
   assert.equal(countUnlockedCourses(courses[0], courses, []), 0);
 });
+
+
+const { countFutureCourses } = require('./planner');
+
+test('counts courses across multiple prerequisite levels', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [['A']] },
+    { code: 'C', units: 3, prerequisites: [['B']] },
+    { code: 'D', units: 3, prerequisites: [['C']] }
+  ];
+
+  assert.equal(countFutureCourses(courses[0], courses, []), 3);
+});
+
+test('prioritizes courses with longer prerequisite chains', () => {
+  const courses = [
+    { code: 'X', units: 3, prerequisites: [] },
+    { code: 'Y', units: 3, prerequisites: [['X']] },
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [['A']] },
+    { code: 'C', units: 3, prerequisites: [['B']] },
+    { code: 'D', units: 3, prerequisites: [['C']] }
+  ];
+
+  const plan = planSemester(courses, [], 1, 3);
+
+  assert.equal(plan.courses[0].code, 'A');
+  assert.equal(plan.courses[0].futureCourses, 3);
+});
+
+test('does not count already completed courses', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [['A']] },
+    { code: 'C', units: 3, prerequisites: [['B']] }
+  ];
+
+  assert.equal(countFutureCourses(courses[1], courses, ['A']), 1);
+});
+
+test('does not overcount alternative prerequisite paths', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [] },
+    { code: 'C', units: 3, prerequisites: [['A', 'B']] },
+    { code: 'D', units: 3, prerequisites: [['C']] }
+  ];
+
+  // C and D can also be reached through B.
+  // A should not get credit for being the only path.
+  const score = countFutureCourses(courses[0], courses, []);
+
+  assert.equal(score, 0);
+});
