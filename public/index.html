@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SFSU AI Academic Advisor</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>SFSU AI Academic Advisor</h1><p>Student project prototype — not official academic advising</p></header><section><h2>1. Select completed courses</h2><div id="courses"></div><button id="recommend">Find eligible courses</button></section><section><h2>2. Course recommendations</h2><div id="results">Select completed courses, then click the button above.</div></section><section><h2>3. Ask the AI</h2><form id="ask"><label for="question">Your question</label><input id="question" placeholder="Why can I take these classes?" required maxlength="1000"><button>Ask AI</button></form><p id="answer"></p></section></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AI Academic Advisor prototype for CSC 603 Fall 2026" />
+    <title>Academic Advisor | CSC 603</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">A<span>i</span></div><div><strong>Academic</strong><small>Advisor</small></div></div>
+        <div class="prototype-pill"><span></span> CSC 603 prototype</div>
+        <nav aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+          <a class="nav-link" href="#courses-section"><span class="nav-icon">▣</span> My courses</a>
+          <a class="nav-link" href="#recommendations"><span class="nav-icon">✦</span> Recommendations</a>
+          <a class="nav-link" href="#ask-section"><span class="nav-icon">◎</span> Ask advisor</a>
+        </nav>
+        <div class="sidebar-footer"><div class="demo-note"><span class="info-icon">i</span><p><strong>Demo data</strong><br />Course records are fictional placeholders.</p></div><p class="version">Fall 2026 · v0.1 prototype</p></div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar"><div class="mobile-brand"><div class="brand-mark">A<span>i</span></div><strong>Academic Advisor</strong></div><div class="breadcrumb">Student workspace <span>/</span> <strong>Overview</strong></div><div class="profile"><div class="avatar">TS</div><div><strong>Taylor Student</strong><small>Computer Science · Junior</small></div><button class="more-button" aria-label="More options">•••</button></div></header>
+        <div class="page-wrap" id="overview">
+          <section class="welcome-row"><div><p class="eyebrow">YOUR ACADEMIC JOURNEY</p><h1>Good afternoon, Taylor <span>✦</span></h1><p class="muted">Let’s make your next semester a little clearer.</p></div><div class="term-select"><label for="term">Planning for</label><select id="term"><option>Fall 2026</option><option>Spring 2027</option></select></div></section>
+          <section class="stats-grid" aria-label="Academic summary"><article class="stat-card accent-purple"><div class="stat-icon">◒</div><div><span>Credits completed</span><strong>54 <small>/ 120</small></strong><div class="progress"><i style="width:45%"></i></div></div></article><article class="stat-card accent-green"><div class="stat-icon">↗</div><div><span>Current GPA</span><strong>3.52</strong><em class="positive">On track</em></div></article><article class="stat-card accent-orange"><div class="stat-icon">◷</div><div><span>Courses this term</span><strong>4 <small>classes</small></strong><em>12 units</em></div></article></section>
+          <section class="notice"><div class="notice-icon">✦</div><div><strong>Plan with confidence</strong><p>Choose the courses you’ve completed to unlock personalized recommendations and a suggested semester plan.</p></div><button class="text-button" id="clear-all">Clear all</button></section>
+          <div class="workspace-grid">
+            <section class="panel courses-panel" id="courses-section"><div class="panel-heading"><div><p class="eyebrow">STEP 1</p><h2>Your completed courses</h2></div><span class="selection-count" id="selection-count">0 selected</span></div><p class="panel-intro">Select every course you have completed so far.</p><div class="course-tools"><label class="search-box"><span>⌕</span><input id="course-search" type="search" placeholder="Search courses..." /></label><button class="small-button" id="select-all">Select all</button></div><div id="courses" class="course-list" aria-live="polite"><div class="loading-state">Loading course catalog<span class="dots">...</span></div></div><div class="course-footer"><span id="catalog-status">Loading demo catalog...</span><button class="primary-button" id="recommend"><span>✦</span> Check eligibility</button></div></section>
+            <section class="panel recommendations-panel" id="recommendations"><div class="panel-heading"><div><p class="eyebrow">STEP 2</p><h2>Course recommendations</h2></div><span class="status-dot" id="recommendation-status">Waiting</span></div><p class="panel-intro">Based on the prerequisites in the current catalog.</p><div id="results" class="results"><div class="empty-state"><div class="empty-icon">✦</div><strong>Your recommendations will appear here</strong><p>Select completed courses, then check your eligibility.</p></div></div><div class="plan-controls" id="plan-controls" hidden><div><strong>Build a semester plan</strong><small>Prioritize courses that unlock future classes.</small></div><div class="limit-inputs"><label>Max classes <input id="max-classes" type="number" min="1" value="4" /></label><label>Max units <input id="max-units" type="number" min="1" value="12" /></label><button class="secondary-button" id="build-plan">Build plan</button></div></div><div id="plan-results" class="plan-results" hidden></div></section>
+          </div>
+          <section class="ask-panel" id="ask-section"><div class="ask-copy"><div class="advisor-orb">✦</div><div><p class="eyebrow">STEP 3 · OPTIONAL</p><h2>Ask your AI advisor</h2><p>Get an explanation of your recommendations using the course records available in this prototype.</p></div></div><form id="ask" class="ask-form"><label for="question">What would you like to understand?</label><div class="ask-row"><input id="question" placeholder="e.g. Why is Data Structures recommended next?" required maxlength="1000" /><button class="primary-button">Ask advisor <span>→</span></button></div><p class="form-hint">Responses are planning assistance only, not official academic advice.</p></form><div id="answer" class="answer" hidden></div></section>
+          <footer class="page-footer"><span>AI Academic Advisor · CSC 603 Fall 2026</span><span>Unofficial planning assistance · Verify requirements with an academic advisor</span></footer>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
