@@ -136,3 +136,84 @@ test('does not overcount alternative prerequisite paths', () => {
 
   assert.equal(score, 0);
 });
+
+
+const { planGraduation } = require('./planner');
+
+const graduationCourses = [
+  { code: 'A', units: 3, prerequisites: [] },
+  { code: 'B', units: 3, prerequisites: [['A']] },
+  { code: 'C', units: 3, prerequisites: [['B']] }
+];
+
+test('generates a multi-semester plan in prerequisite order', () => {
+  const plan = planGraduation(graduationCourses, []);
+
+  assert.equal(plan.estimatedSemesters, 3);
+  assert.equal(plan.semesters[0].courses[0].code, 'A');
+  assert.equal(plan.semesters[1].courses[0].code, 'B');
+  assert.equal(plan.semesters[2].courses[0].code, 'C');
+  assert.equal(plan.allCoursesPlanned, true);
+  assert.equal(plan.totalUnits, 9);
+  assert.equal(plan.totalCourses, 3);
+});
+
+test('accounts for previously completed courses', () => {
+  const plan = planGraduation(graduationCourses, ['A']);
+
+  assert.equal(plan.estimatedSemesters, 2);
+  assert.equal(plan.totalUnits, 6);
+  assert.equal(plan.semesters[0].courses[0].code, 'B');
+});
+
+test('respects the maximum number of semesters', () => {
+  const plan = planGraduation(graduationCourses, [], 4, 12, 1);
+
+  assert.equal(plan.estimatedSemesters, 1);
+  assert.equal(plan.allCoursesPlanned, false);
+  assert.equal(plan.stopReason, 'semester_limit');
+  assert.equal(plan.remainingCourses.length, 2);
+});
+
+test('stops safely when prerequisites are circular', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [['B']] },
+    { code: 'B', units: 3, prerequisites: [['A']] }
+  ];
+
+  const plan = planGraduation(courses, []);
+
+  assert.equal(plan.estimatedSemesters, 0);
+  assert.equal(plan.stopReason, 'blocked');
+  assert.equal(plan.allCoursesPlanned, false);
+  assert.equal(plan.remainingCourses.length, 2);
+});
+
+test('returns an empty plan when all courses are completed', () => {
+  const plan = planGraduation(
+    graduationCourses, ['A', 'B', 'C']
+  );
+
+  assert.equal(plan.estimatedSemesters, 0);
+  assert.equal(plan.allCoursesPlanned, true);
+  assert.equal(plan.stopReason, 'completed');
+});
+
+test('respects class and unit limits across semesters', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [] },
+    { code: 'C', units: 3, prerequisites: [] },
+    { code: 'D', units: 3, prerequisites: [] }
+  ];
+
+  const plan = planGraduation(courses, [], 2, 6);
+
+  assert.equal(plan.estimatedSemesters, 2);
+  assert.equal(plan.allCoursesPlanned, true);
+
+  for (const semester of plan.semesters) {
+    assert.ok(semester.totalClasses <= 2);
+    assert.ok(semester.totalUnits <= 6);
+  }
+});

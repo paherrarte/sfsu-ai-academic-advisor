@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const OpenAI = require('openai');
 const courses = require('../data/courses.json');
-const { recommend, planSemester } = require('./planner');
+const { recommend, planSemester, planGraduation } = require('./planner');
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
@@ -60,6 +60,66 @@ app.post('/api/plan', (req, res) => {
 
   // Generate the semester plan only after validation passes.
   const plan = planSemester(courses, completed, classLimit, unitLimit);
+
+  res.json(plan);
+});
+
+
+app.post('/api/graduation-plan', (req, res) => {
+  const {
+    completed,
+    maxClasses = 4,
+    maxUnits = 12,
+    maxSemesters = 12
+  } = req.body || {};
+
+  // Validate completed course codes.
+  if (!Array.isArray(completed) ||
+      !completed.every(code =>
+        typeof code === 'string' && code.trim() !== ''
+      )) {
+    return res.status(400).json({
+      error: 'Completed courses must be a list of valid course codes.'
+    });
+  }
+
+  // Reject unknown courses.
+  const knownCourses = new Set(courses.map(course => course.code));
+  const unknownCourses = completed.filter(
+    code => !knownCourses.has(code)
+  );
+
+  if (unknownCourses.length > 0) {
+    return res.status(400).json({
+      error: 'Some completed courses were not found.',
+      unknownCourses
+    });
+  }
+
+  // Reject duplicate completed courses.
+  if (new Set(completed).size !== completed.length) {
+    return res.status(400).json({
+      error: 'Completed courses cannot contain duplicates.'
+    });
+  }
+
+  // Validate planning preferences.
+  if (!Number.isInteger(maxClasses) || maxClasses < 1 ||
+      !Number.isFinite(maxUnits) || maxUnits <= 0 ||
+      !Number.isInteger(maxSemesters) ||
+      maxSemesters < 1 || maxSemesters > 20) {
+    return res.status(400).json({
+      error: 'Please enter valid planning limits.'
+    });
+  }
+
+  const plan = planGraduation(
+    courses,
+    completed,
+    maxClasses,
+    maxUnits,
+    maxSemesters
+  );
 
   res.json(plan);
 });

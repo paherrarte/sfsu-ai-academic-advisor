@@ -135,10 +135,107 @@ ranked.sort((a, b) =>
   };
 }
 
+
+function planGraduation(
+  courses,
+  completed,
+  maxClasses = 4,
+  maxUnits = 12,
+  maxSemesters = 12
+) {
+  // Validate planning limits.
+  if (!Number.isInteger(maxClasses) || maxClasses < 1 ||
+      !Number.isFinite(maxUnits) || maxUnits <= 0 ||
+      !Number.isInteger(maxSemesters) || maxSemesters < 1 ||
+      maxSemesters > 20) {
+    throw new Error('Invalid planning limits');
+  }
+
+  // Copy completed courses so we don't modify the original input.
+  const simulatedCompleted = [...completed];
+  const semesters = [];
+
+  let totalUnits = 0;
+  let totalCourses = 0;
+  let stopReason = 'semester_limit';
+
+  for (let semester = 1; semester <= maxSemesters; semester++) {
+
+    // Stop if all courses have been completed.
+    if (courses.every(course =>
+      simulatedCompleted.includes(course.code)
+    )) {
+      stopReason = 'completed';
+      break;
+    }
+
+    // Generate a plan using the existing recommendation algorithm.
+    const plan = planSemester(
+      courses,
+      simulatedCompleted,
+      maxClasses,
+      maxUnits
+    );
+
+    // Stop if no additional courses can be taken.
+    if (plan.courses.length === 0) {
+      stopReason = 'blocked';
+      break;
+    }
+
+    semesters.push({
+      semester,
+      courses: plan.courses,
+      totalUnits: plan.totalUnits,
+      totalClasses: plan.totalClasses
+    });
+
+    totalUnits += plan.totalUnits;
+    totalCourses += plan.totalClasses;
+
+    // Assume these courses are passed before the next semester.
+    for (const course of plan.courses) {
+      simulatedCompleted.push(course.code);
+    }
+  }
+
+  // Identify courses that could not be scheduled.
+  const remainingCourses = recommend(courses, simulatedCompleted)
+    .map(course => ({
+      ...course,
+      reason: !course.eligible
+        ? 'Unmet prerequisites'
+        : !Number.isFinite(Number(course.units)) ||
+          Number(course.units) <= 0
+          ? 'Invalid course units'
+          : Number(course.units) > maxUnits
+            ? 'Exceeds semester unit limit'
+            : 'Semester limit reached'
+    }));
+
+  const allCoursesPlanned = remainingCourses.length === 0;
+
+  if (allCoursesPlanned) {
+    stopReason = 'completed';
+  }
+
+  return {
+    semesters,
+    estimatedSemesters: semesters.length,
+    totalUnits,
+    totalCourses,
+    allCoursesPlanned,
+    stopReason,
+    remainingCourses
+  };
+}
+
 module.exports = {
   eligible,
   recommend,
   countUnlockedCourses,
   countFutureCourses,
-  planSemester
+  planSemester,
+  planGraduation
 };
+
