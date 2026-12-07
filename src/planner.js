@@ -199,22 +199,54 @@ function planGraduation(
     }
   }
 
-  // Identify courses that could not be scheduled.
-  const remainingCourses = recommend(courses, simulatedCompleted)
-    .map(course => ({
+// Identify courses that could not be scheduled.
+const knownCodes = new Set(courses.map(course => course.code));
+
+const usableCourses = courses.filter(course =>
+  Number.isFinite(Number(course.units)) &&
+  Number(course.units) > 0 &&
+  Number(course.units) <= maxUnits
+);
+
+// Determine which courses could eventually become available.
+const reachable = findReachableCourses(
+  usableCourses,
+  simulatedCompleted
+);
+
+const remainingCourses = recommend(courses, simulatedCompleted)
+  .map(course => {
+    const units = Number(course.units);
+
+    const externalPrerequisites = course.missing
+      .flat()
+      .filter(code => !knownCodes.has(code));
+
+    let reason;
+
+    if (!Number.isFinite(units) || units <= 0) {
+      reason = 'Invalid course units';
+    } else if (units > maxUnits) {
+      reason = 'Exceeds semester unit limit';
+    } else if (reachable.has(course.code)) {
+      reason = 'Semester limit reached';
+    } else if (course.missing.some(group =>
+      group.every(code => !knownCodes.has(code))
+    )) {
+      reason = 'Prerequisites missing from course dataset';
+    } else {
+      reason = 'Unresolvable prerequisite chain';
+    }
+
+    return {
       ...course,
-      reason: !course.eligible
-        ? 'Unmet prerequisites'
-        : !Number.isFinite(Number(course.units)) ||
-          Number(course.units) <= 0
-          ? 'Invalid course units'
-          : Number(course.units) > maxUnits
-            ? 'Exceeds semester unit limit'
-            : 'Semester limit reached'
-    }));
+      reason,
+      externalPrerequisites
+    };
+  });
 
   const allCoursesPlanned = remainingCourses.length === 0;
-
+  
   if (allCoursesPlanned) {
     stopReason = 'completed';
   }

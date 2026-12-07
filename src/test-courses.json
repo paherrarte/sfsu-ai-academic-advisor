@@ -1,0 +1,20 @@
+[
+  {
+    "code": "DEMO 101",
+    "title": "Introduction to Programming",
+    "units": 3,
+    "prerequisites": []
+  },
+  {
+    "code": "DEMO 201",
+    "title": "Data Structures",
+    "units": 3,
+    "prerequisites": [["DEMO 101"]]
+  },
+  {
+    "code": "DEMO 301",
+    "title": "Advanced Programming",
+    "units": 3,
+    "prerequisites": [["DEMO 201"]]
+  }
+]

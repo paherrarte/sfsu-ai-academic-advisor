@@ -2,9 +2,11 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const OpenAI = require('openai');
-const courses = require('../data/courses.json');
+const defaultCourses = require('../data/courses.json');
 const { recommend, planSemester, planGraduation } = require('./planner');
-const app = express();
+
+function createApp(courses = defaultCourses) {
+  const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 app.get('/api/courses', (_req, res) => res.json(courses));
@@ -143,6 +145,12 @@ app.post('/api/explain', async (req, res) => {
   } catch (err) { console.error(err.message); res.status(502).json({error:'AI request failed. Check server logs.'}); }
 });
 
+
+  return app;
+}
+
+const app = createApp();
+
 if (require.main === module) {
   const port = process.env.PORT || 3000;
 
@@ -151,6 +159,6 @@ if (require.main === module) {
   });
 }
 
-// Allow our automated tests to use the Express app.
+// Export the app and allow tests to supply their own course data.
 module.exports = app;
-
+module.exports.createApp = createApp;

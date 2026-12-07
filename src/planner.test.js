@@ -217,3 +217,84 @@ test('respects class and unit limits across semesters', () => {
     assert.ok(semester.totalUnits <= 6);
   }
 });
+
+
+test('identifies prerequisites missing from the dataset', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [['X']] }
+  ];
+
+  const plan = planGraduation(courses, []);
+
+  assert.equal(plan.stopReason, 'blocked');
+  assert.equal(
+    plan.remainingCourses[0].reason,
+    'Prerequisites missing from course dataset'
+  );
+  assert.deepEqual(
+    plan.remainingCourses[0].externalPrerequisites,
+    ['X']
+  );
+});
+
+test('identifies courses exceeding the unit limit', () => {
+  const courses = [
+    { code: 'A', units: 5, prerequisites: [] }
+  ];
+
+  const plan = planGraduation(courses, [], 4, 3);
+
+  assert.equal(plan.stopReason, 'blocked');
+  assert.equal(
+    plan.remainingCourses[0].reason,
+    'Exceeds semester unit limit'
+  );
+});
+
+test('identifies unresolvable prerequisite chains', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [['B']] },
+    { code: 'B', units: 3, prerequisites: [['A']] }
+  ];
+
+  const plan = planGraduation(courses, []);
+
+  assert.equal(plan.stopReason, 'blocked');
+
+  for (const course of plan.remainingCourses) {
+    assert.equal(
+      course.reason,
+      'Unresolvable prerequisite chain'
+    );
+  }
+});
+
+test('graduation planning does not modify completed input', () => {
+  const completed = ['A'];
+
+  planGraduation(graduationCourses, completed);
+
+  assert.deepEqual(completed, ['A']);
+});
+
+test('does not schedule the same course twice', () => {
+  const plan = planGraduation(graduationCourses, []);
+
+  const codes = plan.semesters.flatMap(semester =>
+    semester.courses.map(course => course.code)
+  );
+
+  assert.equal(new Set(codes).size, codes.length);
+});
+
+test('accepts an available alternative prerequisite', () => {
+  const courses = [
+    { code: 'A', units: 3, prerequisites: [] },
+    { code: 'B', units: 3, prerequisites: [['A', 'X']] }
+  ];
+
+  const plan = planGraduation(courses, []);
+
+  assert.equal(plan.allCoursesPlanned, true);
+  assert.equal(plan.estimatedSemesters, 2);
+});

@@ -1,8 +1,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const app = require('./server');
-
+const { createApp } = require('./server');
+const testCourses = require('./test-courses.json');
+const app = createApp(testCourses);
 // Start a temporary server for each test request.
 // This won't interfere with our regular server on port 3005.
 async function sendPlanRequest(body, endpoint = '/api/plan') {
