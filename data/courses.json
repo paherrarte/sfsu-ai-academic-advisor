@@ -1,4 +1,3 @@
-
 [
   {
     "code": "CSC 101",
@@ -7,83 +6,428 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "No prior programming experience required."
+    "prerequisiteNotes": "No prior programming experience required.",
+    "category": "core"
   },
   {
     "code": "CSC 215",
     "title": "Intermediate Computer Programming",
     "units": 4,
-    "prerequisites": [["CSC 101"]],
+    "prerequisites": [
+      [
+        "CSC 101"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "CSC 101 must be completed with a grade of C or better."
+    "prerequisiteNotes": "CSC 101 must be completed with a grade of C or better.",
+    "category": "core"
   },
   {
     "code": "CSC 220",
     "title": "Data Structures",
     "units": 3,
-    "prerequisites": [["CSC 210", "CSC 215"]],
+    "prerequisites": [
+      [
+        "CSC 210",
+        "CSC 215"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "CSC 210 or CSC 215 with a grade of C or better."
+    "prerequisiteNotes": "CSC 210 or CSC 215 with a grade of C or better.",
+    "category": "core"
   },
   {
     "code": "CSC 221",
     "title": "Data Structure Lab",
     "units": 1,
-    "prerequisites": [["CSC 210", "CSC 215"]],
+    "prerequisites": [
+      [
+        "CSC 210",
+        "CSC 215"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires concurrent enrollment in CSC 220."
+    "prerequisiteNotes": "Requires concurrent enrollment in CSC 220.",
+    "category": "support"
   },
   {
     "code": "CSC 230",
     "title": "Discrete Mathematical Structures for Computer Science",
     "units": 3,
     "prerequisites": [
-      ["CSC 210", "CSC 215", "ENGR 213"],
-      ["MATH 227"]
+      [
+        "CSC 210",
+        "CSC 215",
+        "ENGR 213"
+      ],
+      [
+        "MATH 227"
+      ]
     ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Grade of C or better in the required courses. MATH 227 may be taken concurrently; the current planner conservatively requires prior completion."
+    "prerequisiteNotes": "Grade of C or better in the required courses. MATH 227 may be taken concurrently; the current planner conservatively requires prior completion.",
+    "category": "core"
   },
   {
     "code": "CSC 256",
     "title": "Machine Structures",
     "units": 3,
-    "prerequisites": [["CSC 230"]],
+    "prerequisites": [
+      [
+        "CSC 230"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "CSC 230 with a grade of C or better."
+    "prerequisiteNotes": "CSC 230 with a grade of C or better.",
+    "category": "core"
+  },
+  {
+    "code": "CSC 300GW",
+    "title": "Ethics, Communication, and Tools for Software Development - GWAR",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 210",
+        "CSC 215"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "core",
+    "prerequisiteNotes": "Requires upper-division standing as a Computer Science major or minor and completion of GE Area 1A/A2."
   },
   {
     "code": "CSC 309",
     "title": "Computer Programming",
     "units": 3,
-    "prerequisites": [["MATH 226"]],
+    "prerequisites": [
+      [
+        "MATH 226"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "MATH 226 or instructor permission."
+    "prerequisiteNotes": "MATH 226 or instructor permission.",
+    "category": "support"
   },
   {
     "code": "CSC 317",
     "title": "Introduction to Web Software Development",
     "units": 3,
-    "prerequisites": [["CSC 220"]],
+    "prerequisites": [
+      [
+        "CSC 220"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "CSC 220 or instructor permission."
+    "prerequisiteNotes": "CSC 220 or instructor permission.",
+    "category": "core"
   },
   {
     "code": "CSC 340",
     "title": "Programming Methodology",
     "units": 3,
-    "prerequisites": [["CSC 220"], ["CSC 230"]],
+    "prerequisites": [
+      [
+        "CSC 220"
+      ],
+      [
+        "CSC 230"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "CSC 220 and CSC 230 must both be completed with grades of C or better."
+    "prerequisiteNotes": "CSC 220 and CSC 230 must both be completed with grades of C or better.",
+    "category": "core"
   },
+  {
+    "code": "CSC 413",
+    "title": "Software Development",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 220"
+      ],
+      [
+        "CSC 317"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "core",
+    "prerequisiteNotes": "Requires grades of C or better in both prerequisite courses."
+  },
+  {
+    "code": "CSC 415",
+    "title": "Operating System Principles",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 256"
+      ],
+      [
+        "CSC 340"
+      ],
+      [
+        "MATH 324"
+      ],
+      [
+        "PHYS 230"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "advanced",
+    "prerequisiteNotes": "Undergraduate pathway requires grades of C or better in the listed courses. Graduate standing is an alternative pathway."
+  },
+  {
+    "code": "CSC 510",
+    "title": "Analysis of Algorithms I",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 340"
+      ],
+      [
+        "MATH 324"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "advanced",
+    "prerequisiteNotes": "Requires grades of C or better in both prerequisite courses."
+  },
+  {
+    "code": "CSC 603",
+    "title": "Generative AI: Fundamentals and Applications",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires a grade of C or better in CSC 413 and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 630",
+    "title": "Computer Graphics Systems Design",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ],
+      [
+        "MATH 225",
+        "MATH 325"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires grades of C or better in the prerequisite courses and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 642",
+    "title": "Human-Computer Interaction",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission."
+  },
+  {
+    "code": "CSC 645",
+    "title": "Computer Networks",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 415"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 415, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 648",
+    "title": "Software Engineering",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 317"
+      ],
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "advanced",
+    "prerequisiteNotes": "Requires upper-division standing, grades of C or better in both courses, and a GPA of at least 3.0, or instructor permission. Serves as the major capstone."
+  },
+  {
+    "code": "CSC 651",
+    "title": "System Administration",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ],
+      [
+        "CSC 415"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires grades of C or better in both prerequisite courses."
+  },
+  {
+    "code": "CSC 652",
+    "title": "Introduction to Security and Data Privacy",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 415"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires a grade of C or better in CSC 415, or instructor permission."
+  },
+  {
+    "code": "CSC 653",
+    "title": "Network Security",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 415"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 415, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 659",
+    "title": "AI Explainability and Ethics",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 665",
+    "title": "Artificial Intelligence",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission."
+  },
+  {
+    "code": "CSC 667",
+    "title": "Internet Application Design and Development",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 668",
+    "title": "Advanced Object Oriented Software Design and Development",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires senior standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+    "code": "CSC 675",
+    "title": "Introduction to Database Systems",
+    "units": 3,
+    "prerequisites": [
+      [
+        "CSC 413"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "category": "elective",
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+  },
+  {
+  "code": "ENGR 104",
+  "title": "Engineering Design and Digital Fabrication",
+  "units": 3,
+  "prerequisites": [],
+  "source": "https://bulletin.sfsu.edu/courses/engr/",
+  "catalogYear": "2026-2027",
+  "category": "support",
+  "prerequisiteNotes": "Requires high school algebra and trigonometry."
+},
+{
+  "code": "ENGR 212",
+  "title": "Introduction to Unix and Linux for Engineers",
+  "units": 2,
+  "prerequisites": [],
+  "source": "https://bulletin.sfsu.edu/courses/engr/",
+  "catalogYear": "2026-2027",
+  "category": "support",
+  "prerequisiteNotes": "Restricted to Engineering majors and minors. Other majors require instructor permission and available space."
+},
+{
+  "code": "ENGR 213",
+  "title": "Introduction to C Programming for Engineers",
+  "units": 3,
+  "prerequisites": [
+    ["MATH 226"],
+    ["ENGR 104", "ENGR 212"]
+  ],
+  "source": "https://bulletin.sfsu.edu/courses/engr/",
+  "catalogYear": "2026-2027",
+  "category": "support",
+  "prerequisiteNotes": "Requires MATH 226 or equivalent with a grade of C or better, and either ENGR 104 or ENGR 212 with a grade of C- or better."
+},
   {
     "code": "MATH 197",
     "title": "Prelude to Calculus I",
@@ -91,16 +435,22 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires first-year math advising and appropriate math placement."
+    "prerequisiteNotes": "Requires first-year math advising and appropriate math placement.",
+    "category": "support"
   },
   {
     "code": "MATH 198",
     "title": "Prelude to Calculus II",
     "units": 3,
-    "prerequisites": [["MATH 197"]],
+    "prerequisites": [
+      [
+        "MATH 197"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "MATH 197 with a grade of C or better."
+    "prerequisiteNotes": "MATH 197 with a grade of C or better.",
+    "category": "support"
   },
   {
     "code": "MATH 199",
@@ -109,54 +459,91 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires completion of the First-Year Math Advising Module."
+    "prerequisiteNotes": "Requires completion of the First-Year Math Advising Module.",
+    "category": "support"
   },
   {
     "code": "MATH 225",
     "title": "Introduction to Linear Algebra",
     "units": 3,
     "prerequisites": [
-      ["MATH 198", "MATH 199", "MATH 226"]
+      [
+        "MATH 198",
+        "MATH 199",
+        "MATH 226"
+      ]
     ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires one listed prerequisite with a grade of C or better."
+    "prerequisiteNotes": "Requires one listed prerequisite with a grade of C or better.",
+    "category": "math_physics"
   },
   {
     "code": "MATH 226",
     "title": "Calculus I",
     "units": 4,
-    "prerequisites": [["MATH 198", "MATH 199"]],
+    "prerequisites": [
+      [
+        "MATH 198",
+        "MATH 199"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Encoded pathway requires MATH 198 or MATH 199 with a grade of C or better. Equivalent coursework, qualifying high school mathematics grades and certain repeat-course situations are also accepted by the university."
+    "prerequisiteNotes": "Encoded pathway requires MATH 198 or MATH 199 with a grade of C or better. Equivalent coursework, qualifying high school mathematics grades and certain repeat-course situations are also accepted by the university.",
+    "category": "math_physics"
   },
   {
     "code": "MATH 227",
     "title": "Calculus II",
     "units": 4,
-    "prerequisites": [["MATH 226"]],
+    "prerequisites": [
+      [
+        "MATH 226"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "MATH 226 with a grade of C or better."
+    "prerequisiteNotes": "MATH 226 with a grade of C or better.",
+    "category": "math_physics"
   },
   {
     "code": "MATH 324",
     "title": "Probability and Statistics with Computing",
     "units": 3,
-    "prerequisites": [["MATH 227"]],
+    "prerequisites": [
+      [
+        "MATH 227"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires a grade of C or better in MATH 227, instructor-approved computing experience and foundational probability and statistics knowledge."
+    "prerequisiteNotes": "Requires a grade of C or better in MATH 227, instructor-approved computing experience and foundational probability and statistics knowledge.",
+    "category": "math_physics"
   },
+  {
+  "code": "MATH 325",
+  "title": "Linear Algebra",
+  "units": 4,
+  "prerequisites": [["MATH 226"]],
+  "source": "https://bulletin.sfsu.edu/courses/math/",
+  "catalogYear": "2026-2027",
+  "category": "support",
+  "prerequisiteNotes": "Requires MATH 226 with a grade of C or better. Concurrent enrollment in MATH 301GW is recommended."
+},
   {
     "code": "PHYS 220",
     "title": "General Physics with Calculus I",
     "units": 3,
-    "prerequisites": [["MATH 226"]],
+    "prerequisites": [
+      [
+        "MATH 226"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/phys/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "MATH 226 with a grade of C or better. Concurrent enrollment in PHYS 222 is required. Concurrent enrollment in MATH 227 is recommended."
+    "prerequisiteNotes": "MATH 226 with a grade of C or better. Concurrent enrollment in PHYS 222 is required. Concurrent enrollment in MATH 227 is recommended.",
+    "category": "math_physics"
   },
   {
     "code": "PHYS 222",
@@ -165,16 +552,25 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/phys/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 220. The current planner cannot enforce concurrent enrollment."
+    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 220. The current planner cannot enforce concurrent enrollment.",
+    "category": "math_physics"
   },
   {
     "code": "PHYS 230",
     "title": "General Physics with Calculus II",
     "units": 3,
-    "prerequisites": [["PHYS 220"], ["MATH 227"]],
+    "prerequisites": [
+      [
+        "PHYS 220"
+      ],
+      [
+        "MATH 227"
+      ]
+    ],
     "source": "https://bulletin.sfsu.edu/courses/phys/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "PHYS 220 and MATH 227 with grades of C or better. Concurrent enrollment in PHYS 232 is required. Concurrent enrollment in MATH 228 is recommended."
+    "prerequisiteNotes": "PHYS 220 and MATH 227 with grades of C or better. Concurrent enrollment in PHYS 232 is required. Concurrent enrollment in MATH 228 is recommended.",
+    "category": "math_physics"
   },
   {
     "code": "PHYS 232",
@@ -183,6 +579,7 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/phys/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 230. The current planner cannot enforce concurrent enrollment."
+    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 230. The current planner cannot enforce concurrent enrollment.",
+    "category": "math_physics"
   }
 ]
