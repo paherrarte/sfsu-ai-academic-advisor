@@ -1,5 +1,188 @@
+
 [
-  {"code":"DEMO 101","title":"Introduction to Programming (DEMO ONLY)","units":3,"prerequisites":[],"source":"placeholder"},
-  {"code":"DEMO 201","title":"Data Structures (DEMO ONLY)","units":3,"prerequisites":[["DEMO 101"]],"source":"placeholder"},
-  {"code":"DEMO 301","title":"Advanced Programming (DEMO ONLY)","units":3,"prerequisites":[["DEMO 201"]],"source":"placeholder"}
+  {
+    "code": "CSC 101",
+    "title": "Introduction to Computing",
+    "units": 3,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "No prior programming experience required."
+  },
+  {
+    "code": "CSC 215",
+    "title": "Intermediate Computer Programming",
+    "units": 4,
+    "prerequisites": [["CSC 101"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "CSC 101 must be completed with a grade of C or better."
+  },
+  {
+    "code": "CSC 220",
+    "title": "Data Structures",
+    "units": 3,
+    "prerequisites": [["CSC 210", "CSC 215"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "CSC 210 or CSC 215 with a grade of C or better."
+  },
+  {
+    "code": "CSC 221",
+    "title": "Data Structure Lab",
+    "units": 1,
+    "prerequisites": [["CSC 210", "CSC 215"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires concurrent enrollment in CSC 220."
+  },
+  {
+    "code": "CSC 230",
+    "title": "Discrete Mathematical Structures for Computer Science",
+    "units": 3,
+    "prerequisites": [
+      ["CSC 210", "CSC 215", "ENGR 213"],
+      ["MATH 227"]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Grade of C or better in the required courses. MATH 227 may be taken concurrently; the current planner conservatively requires prior completion."
+  },
+  {
+    "code": "CSC 256",
+    "title": "Machine Structures",
+    "units": 3,
+    "prerequisites": [["CSC 230"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "CSC 230 with a grade of C or better."
+  },
+  {
+    "code": "CSC 309",
+    "title": "Computer Programming",
+    "units": 3,
+    "prerequisites": [["MATH 226"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "MATH 226 or instructor permission."
+  },
+  {
+    "code": "CSC 317",
+    "title": "Introduction to Web Software Development",
+    "units": 3,
+    "prerequisites": [["CSC 220"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "CSC 220 or instructor permission."
+  },
+  {
+    "code": "CSC 340",
+    "title": "Programming Methodology",
+    "units": 3,
+    "prerequisites": [["CSC 220"], ["CSC 230"]],
+    "source": "https://bulletin.sfsu.edu/courses/csc/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "CSC 220 and CSC 230 must both be completed with grades of C or better."
+  },
+  {
+    "code": "MATH 197",
+    "title": "Prelude to Calculus I",
+    "units": 3,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires first-year math advising and appropriate math placement."
+  },
+  {
+    "code": "MATH 198",
+    "title": "Prelude to Calculus II",
+    "units": 3,
+    "prerequisites": [["MATH 197"]],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "MATH 197 with a grade of C or better."
+  },
+  {
+    "code": "MATH 199",
+    "title": "Pre-Calculus",
+    "units": 4,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires completion of the First-Year Math Advising Module."
+  },
+  {
+    "code": "MATH 225",
+    "title": "Introduction to Linear Algebra",
+    "units": 3,
+    "prerequisites": [
+      ["MATH 198", "MATH 199", "MATH 226"]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires one listed prerequisite with a grade of C or better."
+  },
+  {
+    "code": "MATH 226",
+    "title": "Calculus I",
+    "units": 4,
+    "prerequisites": [["MATH 198", "MATH 199"]],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Encoded pathway requires MATH 198 or MATH 199 with a grade of C or better. Equivalent coursework, qualifying high school mathematics grades and certain repeat-course situations are also accepted by the university."
+  },
+  {
+    "code": "MATH 227",
+    "title": "Calculus II",
+    "units": 4,
+    "prerequisites": [["MATH 226"]],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "MATH 226 with a grade of C or better."
+  },
+  {
+    "code": "MATH 324",
+    "title": "Probability and Statistics with Computing",
+    "units": 3,
+    "prerequisites": [["MATH 227"]],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires a grade of C or better in MATH 227, instructor-approved computing experience and foundational probability and statistics knowledge."
+  },
+  {
+    "code": "PHYS 220",
+    "title": "General Physics with Calculus I",
+    "units": 3,
+    "prerequisites": [["MATH 226"]],
+    "source": "https://bulletin.sfsu.edu/courses/phys/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "MATH 226 with a grade of C or better. Concurrent enrollment in PHYS 222 is required. Concurrent enrollment in MATH 227 is recommended."
+  },
+  {
+    "code": "PHYS 222",
+    "title": "General Physics with Calculus I Laboratory",
+    "units": 1,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/phys/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 220. The current planner cannot enforce concurrent enrollment."
+  },
+  {
+    "code": "PHYS 230",
+    "title": "General Physics with Calculus II",
+    "units": 3,
+    "prerequisites": [["PHYS 220"], ["MATH 227"]],
+    "source": "https://bulletin.sfsu.edu/courses/phys/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "PHYS 220 and MATH 227 with grades of C or better. Concurrent enrollment in PHYS 232 is required. Concurrent enrollment in MATH 228 is recommended."
+  },
+  {
+    "code": "PHYS 232",
+    "title": "General Physics with Calculus II Laboratory",
+    "units": 1,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/phys/",
+    "catalogYear": "2026-2027",
+    "prerequisiteNotes": "Requires concurrent enrollment in PHYS 230. The current planner cannot enforce concurrent enrollment."
+  }
 ]
