@@ -323,7 +323,7 @@ test('AI sends grounded academic context to OpenAI', async () => {
         mockClient,
         courses,
         ['CSC 101'],
-        'Can I take CSC 215?'
+        'What course should I take next and why?'
     );
 
     assert.ok(capturedRequest);
@@ -341,7 +341,7 @@ test('AI sends grounded academic context to OpenAI', async () => {
 
     assert.equal(
         context.studentQuestion,
-        'Can I take CSC 215?'
+        'What course should I take next and why?'
     );
 });
 

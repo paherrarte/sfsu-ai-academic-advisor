@@ -1,0 +1,75 @@
+
+{
+    "university": "San Francisco State University",
+    "degree": "Bachelor of Science in Computer Science",
+    "catalogYear": "2026-2027",
+    "majorUnits": 74,
+    "requiredUnits": {
+        "math_physics": 22,
+        "core": 28,
+        "advanced": 9,
+        "elective": 15
+    },
+    "requiredCourses": {
+        "math_physics": [
+            "MATH 225",
+            "MATH 226",
+            "MATH 227",
+            "MATH 324",
+            "PHYS 220",
+            "PHYS 222",
+            "PHYS 230",
+            "PHYS 232"
+        ],
+        "core": [
+            "CSC 101",
+            "CSC 215",
+            "CSC 220",
+            "CSC 230",
+            "CSC 256",
+            "CSC 300GW",
+            "CSC 317",
+            "CSC 340",
+            "CSC 413"
+        ],
+        "advanced": [
+            "CSC 415",
+            "CSC 510",
+            "CSC 648"
+        ]
+    },
+    "electiveRequirements": {
+        "totalUnits": 15,
+        "numberOfCourses": 5,
+        "unitsPerCourse": 3,
+        "minimumCSCUnits": 12,
+        "excluded600LevelCourses": [
+            "CSC 601",
+            "CSC 602",
+            "CSC 648",
+            "CSC 694"
+        ],
+        "allListedElectivesRequired": false,
+        "notes": [
+            "The course database contains selected elective options and is not an exhaustive list.",
+            "Graduate elective options are subject to additional catalog restrictions.",
+            "Exceptions require appropriate academic advisor approval."
+        ]
+    },
+    "minimumRequiredCourseGrade": "C",
+    "creditNoCreditAccepted": false,
+    "supportingCourses": {
+        "allRequired": false,
+        "description": "Supporting courses represent possible preparatory and alternative prerequisite pathways."
+    },
+    "limitations": [
+        "The 74 units represent major requirements, not all university graduation requirements.",
+        "General education requirements are not evaluated.",
+        "Student grades, GPA and transcripts are not verified.",
+        "Transfer credits and course substitutions are not evaluated.",
+        "Elective exceptions and advisor approvals are not verified.",
+        "The current graduation planner does not fully enforce degree categories.",
+        "Official graduation eligibility cannot be determined by this application."
+    ],
+    "source": "https://bulletin.sfsu.edu/colleges/science-engineering/computer-science/bs-computer-science/"
+}

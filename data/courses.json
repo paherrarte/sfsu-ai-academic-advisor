@@ -215,7 +215,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires a grade of C or better in CSC 413 and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires a grade of C or better in CSC 413 and a GPA of at least 3.0, or instructor permission. Paired with CSC 803; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 630",
@@ -233,7 +233,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires grades of C or better in the prerequisite courses and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires grades of C or better in the prerequisite courses and a GPA of at least 3.0, or instructor permission. Paired with CSC 830; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 642",
@@ -247,7 +247,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission. Paired with CSC 842; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 645",
@@ -278,7 +278,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "advanced",
-    "prerequisiteNotes": "Requires upper-division standing, grades of C or better in both courses, and a GPA of at least 3.0, or instructor permission. Serves as the major capstone."
+    "prerequisiteNotes": "Requires upper-division standing, grades of C or better in both courses, and a GPA of at least 3.0, or instructor permission. Serves as the major capstone. Paired with CSC 848; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 651",
@@ -309,7 +309,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires a grade of C or better in CSC 415, or instructor permission."
+    "prerequisiteNotes": "Requires a grade of C or better in CSC 415, or instructor permission. Paired with CSC 852; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 653",
@@ -323,7 +323,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 415, and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 415, and a GPA of at least 3.0, or instructor permission. Paired with CSC 853; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 659",
@@ -337,7 +337,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission. Paired with CSC 859; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 665",
@@ -351,7 +351,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing and a grade of C or better in CSC 413, or instructor permission. Paired with CSC 865; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 667",
@@ -365,7 +365,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission. Paired with CSC 867; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 668",
@@ -379,7 +379,7 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires senior standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires senior standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission. Paired with CSC 868; students who complete either level may not repeat the course at the other level."
   },
   {
     "code": "CSC 675",
@@ -393,41 +393,46 @@
     "source": "https://bulletin.sfsu.edu/courses/csc/",
     "catalogYear": "2026-2027",
     "category": "elective",
-    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission."
+    "prerequisiteNotes": "Requires upper-division standing, a grade of C or better in CSC 413, and a GPA of at least 3.0, or instructor permission. Paired with CSC 775; students who complete either level may not repeat the course at the other level."
   },
   {
-  "code": "ENGR 104",
-  "title": "Engineering Design and Digital Fabrication",
-  "units": 3,
-  "prerequisites": [],
-  "source": "https://bulletin.sfsu.edu/courses/engr/",
-  "catalogYear": "2026-2027",
-  "category": "support",
-  "prerequisiteNotes": "Requires high school algebra and trigonometry."
-},
-{
-  "code": "ENGR 212",
-  "title": "Introduction to Unix and Linux for Engineers",
-  "units": 2,
-  "prerequisites": [],
-  "source": "https://bulletin.sfsu.edu/courses/engr/",
-  "catalogYear": "2026-2027",
-  "category": "support",
-  "prerequisiteNotes": "Restricted to Engineering majors and minors. Other majors require instructor permission and available space."
-},
-{
-  "code": "ENGR 213",
-  "title": "Introduction to C Programming for Engineers",
-  "units": 3,
-  "prerequisites": [
-    ["MATH 226"],
-    ["ENGR 104", "ENGR 212"]
-  ],
-  "source": "https://bulletin.sfsu.edu/courses/engr/",
-  "catalogYear": "2026-2027",
-  "category": "support",
-  "prerequisiteNotes": "Requires MATH 226 or equivalent with a grade of C or better, and either ENGR 104 or ENGR 212 with a grade of C- or better."
-},
+    "code": "ENGR 104",
+    "title": "Engineering Design and Digital Fabrication",
+    "units": 3,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/engr/",
+    "catalogYear": "2026-2027",
+    "category": "support",
+    "prerequisiteNotes": "Requires high school algebra and trigonometry."
+  },
+  {
+    "code": "ENGR 212",
+    "title": "Introduction to Unix and Linux for Engineers",
+    "units": 2,
+    "prerequisites": [],
+    "source": "https://bulletin.sfsu.edu/courses/engr/",
+    "catalogYear": "2026-2027",
+    "category": "support",
+    "prerequisiteNotes": "Restricted to Engineering majors and minors. Other majors require instructor permission and available space."
+  },
+  {
+    "code": "ENGR 213",
+    "title": "Introduction to C Programming for Engineers",
+    "units": 3,
+    "prerequisites": [
+      [
+        "MATH 226"
+      ],
+      [
+        "ENGR 104",
+        "ENGR 212"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/engr/",
+    "catalogYear": "2026-2027",
+    "category": "support",
+    "prerequisiteNotes": "Requires MATH 226 or equivalent with a grade of C or better, and either ENGR 104 or ENGR 212 with a grade of C- or better."
+  },
   {
     "code": "MATH 197",
     "title": "Prelude to Calculus I",
@@ -435,7 +440,7 @@
     "prerequisites": [],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Requires first-year math advising and appropriate math placement.",
+    "prerequisiteNotes": "Requires completion of the First-Year Math Advising Module and Category III or IV placement for QR/Math.",
     "category": "support"
   },
   {
@@ -490,7 +495,7 @@
     ],
     "source": "https://bulletin.sfsu.edu/courses/math/",
     "catalogYear": "2026-2027",
-    "prerequisiteNotes": "Encoded pathway requires MATH 198 or MATH 199 with a grade of C or better. Equivalent coursework, qualifying high school mathematics grades and certain repeat-course situations are also accepted by the university.",
+    "prerequisiteNotes": "Encoded pathway requires MATH 198 or MATH 199 with a grade of C or better. The catalog also accepts equivalent coursework, MATH 226 or equivalent with a grade of C- or lower for repeat situations, high school pre-calculus with a grade of B or better, or high school calculus with a grade of C or better. The planner does not evaluate these alternative pathways.",
     "category": "math_physics"
   },
   {
@@ -522,15 +527,19 @@
     "category": "math_physics"
   },
   {
-  "code": "MATH 325",
-  "title": "Linear Algebra",
-  "units": 4,
-  "prerequisites": [["MATH 226"]],
-  "source": "https://bulletin.sfsu.edu/courses/math/",
-  "catalogYear": "2026-2027",
-  "category": "support",
-  "prerequisiteNotes": "Requires MATH 226 with a grade of C or better. Concurrent enrollment in MATH 301GW is recommended."
-},
+    "code": "MATH 325",
+    "title": "Linear Algebra",
+    "units": 4,
+    "prerequisites": [
+      [
+        "MATH 226"
+      ]
+    ],
+    "source": "https://bulletin.sfsu.edu/courses/math/",
+    "catalogYear": "2026-2027",
+    "category": "support",
+    "prerequisiteNotes": "Requires MATH 226 with a grade of C or better. Concurrent enrollment in MATH 301GW is recommended."
+  },
   {
     "code": "PHYS 220",
     "title": "General Physics with Calculus I",
